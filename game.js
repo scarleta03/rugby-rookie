@@ -288,7 +288,7 @@ function fullTime() {
     ) +
       `<div class="acts"><button id="again-match" class="go" data-match>Play another match</button><button id="back" data-list>All plays</button></div>` +
       (missed.length
-        ? `<section><h3>Practise these</h3><div class="list">${missed.map((p) => `<button id="go-${p.id}" data-go="${p.id}" class="miss"><i></i>${esc(p.name)}</button>`).join('')}</div></section>`
+        ? `<section><h3>Practice these</h3><div class="list">${missed.map((p) => `<button id="go-${p.id}" data-go="${p.id}" class="miss"><i></i>${esc(p.name)}</button>`).join('')}</div></section>`
         : ''),
     true,
   );
@@ -373,7 +373,7 @@ function result() {
   play(good ? 'cheer' : 'groan');
   panel(
     head(
-      good ? 'Good call' : o.v === 'ok' ? 'Legal, but there’s better' : 'That one costs you',
+      good ? 'Good call' : o.v === 'ok' ? 'Legal, but there’s better' : 'Not this time',
       esc(o.say),
       where(p),
     ) +
@@ -472,7 +472,7 @@ const STEPS = [
   ],
   [
     '.opts',
-    'Get it wrong? Good',
+    'If you get it wrong',
     'You’ll get a YouTube video on that exact skill. Watch it, come back, and try again.',
   ],
   [
