@@ -531,6 +531,12 @@ addEventListener('resize', aim);
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !$('tour').hidden) endTour();
 });
+/* 1, 2 and 3 pick an option. N goes to the next play. */
+addEventListener('keydown', (e) => {
+  if (!$('tour').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (view === 'ask' && '123'.includes(e.key)) $('opt-' + (e.key - 1))?.click();
+  else if (view === 'result' && e.key.toLowerCase() === 'n') $('next')?.click();
+});
 $('tour').addEventListener('click', (e) => {
   const d = e.target.closest('button')?.dataset;
   if (!d) return;
