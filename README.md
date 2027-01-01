@@ -1,45 +1,26 @@
 # Rugby Rookie
 
-**A browser game that teaches rugby to new players.** You see a match moment, pick what to do, and watch it play out.
+I play club rugby at BU. New players get stuck on the same things, mostly when to kick and how sevens is different from 15s, and it's hard to explain in the middle of practice. So this is a game for that. It shows you a moment from a match, you pick what to do, and it plays out.
 
-**[Play it](https://rugby-rookie.vercel.app)**
+Play it here: https://rugby-rookie.vercel.app
 
-![A rugby pitch from above. You have the ball with one defender to beat and three choices](preview.png)
+![A rugby pitch from above, with three choices for what to do next](preview.png)
 
-## Why I made it
+There are 35 moments, and each one has three choices. Wrong answers come with a video of somebody doing it right. If you press Plays you can jump to a topic, read the two guides, or play a match, which is 10 random moments with one try each.
 
-I play club rugby at Boston University. New players tend to struggle with the same things, like when to kick and how sevens is different from 15s. Those are hard to learn from being told, so here you learn by choosing.
+On a keyboard, 1, 2 and 3 pick an answer and N goes to the next one.
 
-## How to use it
+## The code
 
-A short tutorial opens on your first visit. Press **Help** to see it again. Then:
+There are no libraries. `plays.js` is the part to look at first. Every moment is written there in a short format: where each player stands, the choices, and who moves where after each one. The top of the file explains it. `game.js` reads that and draws the pitch, and `sound.js` makes the whistle and the crowd.
 
-1. Read the match moment and pick what to do.
-2. Watch it play out and read the rule behind it.
-3. Press **Plays** to choose a topic, open a guide or start a match.
+To run it, start a web server in this folder and open http://localhost:8000
 
-A match is 10 random plays with one try each. At the end you get a score and a list of what to practice.
+    python -m http.server
 
-## What's in it
+I designed it and built it with Claude Code.
 
-- 35 plays and 105 animated outcomes, for 15s and sevens
-- Guides on when to kick and how sevens differs from 15s
-- Sound made in the browser
-- Works on a phone
+## Still to do
 
-## How it works
-
-`plays.js` holds every play in a short text format: where players stand, the three choices, and what moves for each one. `index.html` reads a play, draws the pitch as SVG and animates the outcome. To add a play, you only write a few lines in `plays.js`. The format is explained at the top of that file.
-
-**Built with:** JavaScript, HTML, CSS, SVG, Web Audio, Claude Code
-
-## Run it
-
-```
-python -m http.server    # then open http://localhost:8000
-```
-
-## Next
-
-- Test it with new players on the team and fix what confuses them.
-- Add more plays for forwards.
+- Have new players on the team try it and see where they get confused
+- More moments for forwards
