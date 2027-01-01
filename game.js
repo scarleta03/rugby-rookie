@@ -236,8 +236,6 @@ function frame(p, o, t) {
 }
 
 /* ---------- GAME ---------- */
-/* On your own site clips play inside the page. claude.ai blocks embeds, so there they open YouTube. */
-const EMBED = /(^|\.)(vercel\.app|buwrfc\.com)$|^localhost$/.test(location.hostname);
 let cur = PLAYS[0],
   done = store.get('done') || {},
   view = 'ask',
@@ -252,10 +250,8 @@ const opts = (p) =>
   `<div class="opts">${p.options.map((o, n) => `<button id="opt-${n}" data-pick="${n}" ${view === 'run' ? 'disabled' : ''} class="${n === pick && view === 'run' ? 'on' : ''}">${esc(o.t)}</button>`).join('')}</div>`;
 function clip(key, big) {
   const [id, title] = CLIPS[key],
-    body = `<i></i><div>${big ? 'Watch this, then try again' : 'Watch it on YouTube'}<span>${esc(title)}</span></div>`;
-  return EMBED
-    ? `<button class="btn clip ${big ? 'big' : ''}" data-clip="${id}">${body}</button>`
-    : `<a class="btn clip ${big ? 'big' : ''}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${body}</a>`;
+    body = `<i></i><div>${big ? 'Watch this, then try again' : 'Watch it done'}<span>${esc(title)}</span></div>`;
+  return `<button class="btn clip ${big ? 'big' : ''}" data-clip="${id}">${body}</button>`;
 }
 /* ---------- MATCH: 10 random plays, first answer counts ---------- */
 let match = null;
@@ -590,17 +586,7 @@ $('app').addEventListener('click', (e) => {
   }
   if (!b.isConnected) $('panel').querySelector('button:enabled')?.focus({ preventScroll: true });
 });
-function start(s) {
-  if (s?.done) done = { ...done, ...s.done };
-  if (byId(s?.id)) cur = byId(s.id);
-  match = s?.match || null;
-  showMute();
-  stage();
-  if (s?.view === 'list') list();
-  else if (s?.view === 'kick' || s?.view === 'seven') guide(s.view);
-  else ask();
-  if (!s?.id && !store.get('toured')) tour();
-}
-const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ id: cur.id, done, view, match }));
-hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+showMute();
+stage();
+ask();
+if (!store.get('toured')) tour();
